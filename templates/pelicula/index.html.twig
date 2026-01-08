@@ -1,0 +1,29 @@
+
+{% block body %}
+    {% include 'header.html.twig' %}
+    <main>
+        {% for message in app.flashes('notice') %}
+        <div style= "background: #38E841; color: #B35533; padding: 10px; border-radius: 5px; margin-bottom:15px;">
+        {{ message }}
+        </div>
+        {% endfor %}
+        <h2 class="title">Lista de peliculas</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            {% for pelicula in peliculas %}
+                <div class="peliculas">
+                    <h3>{{ pelicula.titulo }}</h3>
+                    
+                    <p>{{ pelicula.detalle }}</p>
+                    <p><strong>${{ pelicula.genero }}</strong></p>
+                    <a href="{{ path('detalle_pelicula', { id: pelicula.id }) }}" 
+                       style="display:inline-block; padding: 6px 12px; background-color: black; color: white; 
+                              text-decoration: none; border-radius: 5px;">
+                        Ver detalles
+                    </a>
+                </div>
+            {% else %}
+                <p>No hay productos disponibles.</p>
+            {% endfor %}
+        </div>
+    </main>
+{% endblock %}

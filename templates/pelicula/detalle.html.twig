@@ -1,0 +1,211 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pelicula.titulo }} - CineHub{% endblock %}
+
+{% block styles %}
+    .detalle-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+    }
+
+    .poster-grande {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .info-principal h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #e5e5e5;
+    }
+
+    .meta-info {
+        display: flex;
+        gap: 2rem;
+        margin: 1.5rem 0;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .meta-label {
+        color: #999;
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .meta-value {
+        color: #e5e5e5;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .calificacion-grande {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #e50914;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .sinopsis {
+        margin: 2rem 0;
+        line-height: 1.8;
+        color: #d0d0d0;
+    }
+
+    .sinopsis h2 {
+        margin-bottom: 1rem;
+        color: #e5e5e5;
+    }
+
+    .generos {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin: 1.5rem 0;
+    }
+
+    .genero-tag {
+        padding: 0.4rem 1rem;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: #e5e5e5;
+    }
+
+    .btn-volver {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: #1a1a1a;
+        border: 2px solid #333;
+        border-radius: 5px;
+        color: #e5e5e5;
+        text-decoration: none;
+        transition: all 0.3s;
+        margin-top: 2rem;
+    }
+
+    .btn-volver:hover {
+        background: #e50914;
+        border-color: #e50914;
+    }
+
+    .reparto {
+        margin: 2rem 0;
+    }
+
+    .reparto h3 {
+        margin-bottom: 1rem;
+        color: #e5e5e5;
+    }
+
+    .reparto-lista {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .actor {
+        text-align: center;
+    }
+
+    .actor-foto {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #2a2a2a;
+        margin-bottom: 0.5rem;
+        object-fit: cover;
+    }
+
+    .actor-nombre {
+        font-size: 0.85rem;
+        color: #d0d0d0;
+    }
+
+    @media (max-width: 768px) {
+        .detalle-container {
+            grid-template-columns: 1fr;
+        }
+    }
+{% endblock %}
+
+{% block content %}
+    <div class="detalle-container">
+        <div>
+            {% if pelicula.poster %}
+                <img src="{{ pelicula.poster }}" alt="{{ pelicula.titulo }}" class="poster-grande">
+            {% else %}
+                <div class="poster-grande" style="background: #2a2a2a; height: 450px; display: flex; align-items: center; justify-content: center; color: #666;">
+                    🎬 Sin imagen
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="info-principal">
+            <h1>{{ pelicula.titulo }}</h1>
+            
+            <div class="meta-info">
+                <div class="meta-item">
+                    <span class="meta-label">Año</span>
+                    <span class="meta-value">{{ pelicula.año }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Duración</span>
+                    <span class="meta-value">{{ pelicula.duracion }} min</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Calificación</span>
+                    <span class="calificacion-grande">⭐ {{ pelicula.calificacion }}/10</span>
+                </div>
+            </div>
+
+            <div class="generos">
+                {% for genero in pelicula.generos %}
+                    <span class="genero-tag">{{ genero }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="sinopsis">
+                <h2>Sinopsis</h2>
+                <p>{{ pelicula.sinopsis }}</p>
+            </div>
+
+            {% if pelicula.director %}
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <span class="meta-label">Director</span>
+                        <span class="meta-value">{{ pelicula.director }}</span>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if pelicula.reparto %}
+                <div class="reparto">
+                    <h3>Reparto</h3>
+                    <div class="reparto-lista">
+                        {% for actor in pelicula.reparto %}
+                            <div class="actor">
+                                <div class="actor-foto">👤</div>
+                                <div class="actor-nombre">{{ actor }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <a href="{{ path('peliculas') }}" class="btn-volver">← Volver al listado</a>
+        </div>
+    </div>
+{% endblock %}
